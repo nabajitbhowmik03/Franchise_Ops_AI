@@ -33,7 +33,7 @@ bill_id,customer_name,city,product_category,quantity,total_amount,payment_method
 1032,Ayesha Khan,Bhopal,Grocery,4,650,UPI,Supermarket,15-01-2025
 1033,Tushar Goyal,Panipat,Electronics,2,36000,Credit Card,Mall Store,16-01-2025
 1034,Nisha Bajaj,Ludhiana,Clothing,5,7200,Debit Card,Mall Store,16-01-2025
-1035,Sandeep Rathore,Gwalior,Grocery,6,980,UPI,Supermarket,16-01-2025
+1035,Sandep Rathore,Gwalior,Grocery,6,980,UPI,Supermarket,16-01-2025
 1036,Rupal Shah,Surat,Clothing,4,5600,UPI,Mall Store,17-01-2025
 1037,Ajay Thakur,Bilaspur,Stationery,11,660,Cash,Local Store,17-01-2025
 1038,Monika Arora,Panchkula,Grocery,5,820,UPI,Supermarket,17-01-2025
