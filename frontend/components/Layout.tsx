@@ -68,6 +68,7 @@ export default function Layout({
       icon: Store,
       path: "/outlet-performance",
     },
+    { label: "Audit Agent", icon: ClipboardCheck, path: "/audit" },
     {
       label: "Inventory Agent",
       icon: Boxes,
@@ -78,9 +79,7 @@ export default function Layout({
       icon: Users,
       path: "/staff-agent", 
     },
-    { label: "Sales Agent", icon: TrendingUp, path: "/sales" },
-    { label: "Marketing Agent", icon: Megaphone, path: "/marketing" },
-    { label: "Audit Agent", icon: ClipboardCheck, path: "/audit" },
+    { label: "Marketing Agent", icon: Megaphone, path: "/marketing" }, 
     { label: "Intelligence Engine", icon: Brain, path: "/intelligence" },
     { label: "Notifications", icon: Bell, path: "#" },
     { label: "Reports", icon: FileBarChart, path: "#" },
