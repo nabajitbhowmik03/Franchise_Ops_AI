@@ -14,6 +14,7 @@ import {
   Megaphone,
   Bell,
   FileBarChart,
+  Brain,
   Settings,
   Search,
   Sparkles,
@@ -61,7 +62,7 @@ export default function Layout({
   }, []);
 
   const navItems: NavItem[] = [
-    { label: "Dashboard", icon: LayoutDashboard, path: "/" },
+    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
     {
       label: "Outlet Performance Agent",
       icon: Store,
@@ -78,8 +79,9 @@ export default function Layout({
       path: "/staff-agent", 
     },
     { label: "Sales Agent", icon: TrendingUp, path: "/sales" },
-    { label: "Marketing Agent", icon: Megaphone, path: "#" },
+    { label: "Marketing Agent", icon: Megaphone, path: "/marketing" },
     { label: "Audit Agent", icon: ClipboardCheck, path: "/audit" },
+    { label: "Intelligence Engine", icon: Brain, path: "/intelligence" },
     { label: "Notifications", icon: Bell, path: "#" },
     { label: "Reports", icon: FileBarChart, path: "#" },
     { label: "Settings", icon: Settings, path: "#" },

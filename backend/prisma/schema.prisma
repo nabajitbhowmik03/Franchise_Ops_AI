@@ -24,3 +24,301 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
+
+model Outlet {
+  id       Int    @id @default(autoincrement())
+  name     String
+  location String
+  region   String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  performances         OutletPerformance[]
+  inventoryItems       InventoryItem[]
+  staffMembers         Staff[]
+  salesRecords         SalesRecord[]
+  marketingCampaigns   MarketingCampaign[]
+  auditRecords         AuditRecord[]
+  intelligenceAnalyses IntelligenceAnalysis[]
+  marketingAnalyses    MarketingAnalysis[]
+  auditAnalyses        AuditAnalysis[]
+}
+
+model OutletPerformance {
+  id Int @id @default(autoincrement())
+
+  revenue          Float
+  profit           Float
+  orders           Int
+  growth           Float
+  customerRating   Float
+  staffPerformance Float
+  inventoryScore   Float
+
+  outletId Int
+  outlet   Outlet @relation(fields: [outletId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model InventoryItem {
+  id Int @id @default(autoincrement())
+
+  name         String
+  sku          String?
+  category     String
+  currentStock Int
+  reorderLevel Int
+  maxStock     Int
+  unitPrice    Float
+  supplier     String?
+
+  outletId Int
+  outlet   Outlet @relation(fields: [outletId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  analyses InventoryAnalysis[]
+}
+
+model InventoryAnalysis {
+  id Int @id @default(autoincrement())
+
+  stockStatus    String
+  riskLevel      String
+  recommendation String
+
+  itemId Int
+  item   InventoryItem @relation(fields: [itemId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Staff {
+  id Int @id @default(autoincrement())
+
+  name        String
+  role        String
+  department  String
+  performance Float
+  attendance  Float
+
+  overtimeHours Float  @default(0)
+  status        String @default("Active")
+
+  outletId Int
+  outlet   Outlet @relation(fields: [outletId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  analyses StaffAnalysis[]
+}
+
+model StaffAnalysis {
+  id Int @id @default(autoincrement())
+
+  performanceScore Float
+  status           String
+  recommendation   String
+
+  // AI analysis cache
+  aiInsights Json
+  dataHash   String @unique
+
+  // Gemini generation time
+  generatedAt DateTime @default(now())
+
+  staffId Int
+  staff   Staff @relation(fields: [staffId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SalesRecord {
+  id Int @id @default(autoincrement())
+
+  billId          Int?    @unique
+  customerName    String?
+  city            String?
+  product         String
+  category        String
+  quantity        Int
+  revenue         Float
+  paymentMethod   String?
+  discount        Float @default(0)
+  saleDate        DateTime
+  storeType       String
+  
+  outletId Int
+  outlet Outlet @relation(fields: [outletId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
+
+model SalesAnalysis {
+  id Int @id @default(autoincrement())
+
+  // Which frontend period this analysis belongs to
+  period String
+
+  // AI generated insights stored as JSON
+  insights Json
+
+  // Data fingerprint to detect dataset changes
+  dataHash String
+
+  // When Gemini generated this analysis
+  generatedAt DateTime @default(now())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([period, dataHash])
+}
+
+model MarketingCampaign {
+  id Int @id @default(autoincrement())
+
+  name       String
+  revenue    Float
+  cost       Float
+  ctr        Float
+  conversion Float
+  engagement Float
+
+  outletId Int
+  outlet   Outlet @relation(fields: [outletId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  analyses MarketingAnalysis[]
+}
+
+model MarketingAnalysis {
+  id Int @id @default(autoincrement())
+
+  totalRevenue      Float
+  totalCost         Float
+  overallROI        Float
+  averageCTR        Float
+  averageConversion Float
+  averageEngagement Float
+
+  topCampaign           String?
+  lowPerformingCampaign String?
+
+  outletId Int
+  outlet   Outlet @relation(fields: [outletId], references: [id])
+
+  createdAt           DateTime           @default(now())
+  marketingCampaign   MarketingCampaign? @relation(fields: [marketingCampaignId], references: [id])
+  marketingCampaignId Int?
+}
+
+model AuditRecord {
+  id Int @id @default(autoincrement())
+
+  category String
+  issue    String
+  severity String
+  status   String
+  score    Float
+
+  outletId Int
+  outlet   Outlet @relation(fields: [outletId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  analyses AuditAnalysis[]
+}
+
+model AuditAnalysis {
+  id Int @id @default(autoincrement())
+
+  overallScore     Float
+  complianceStatus String
+  criticalIssues   Int
+  recommendation   String
+
+  outletId Int
+  outlet   Outlet @relation(fields: [outletId], references: [id])
+
+  createdAt     DateTime     @default(now())
+  auditRecord   AuditRecord? @relation(fields: [auditRecordId], references: [id])
+  auditRecordId Int?
+}
+
+model IntelligenceAnalysis {
+  id Int @id @default(autoincrement())
+
+  healthScore Float
+  status      String
+
+  outletId Int
+  outlet   Outlet @relation(fields: [outletId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  risks           IntelligenceRisk[]
+  opportunities   IntelligenceOpportunity[]
+  recommendations IntelligenceRecommendation[]
+}
+
+model IntelligenceRisk {
+  id Int @id @default(autoincrement())
+
+  title       String
+  probability Float
+  impact      String
+  timeHorizon String
+  severity    String
+  evidence    String
+
+  analysisId Int
+  analysis   IntelligenceAnalysis @relation(fields: [analysisId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model IntelligenceOpportunity {
+  id Int @id @default(autoincrement())
+
+  title       String
+  description String
+  impact      String
+  confidence  Float
+  effort      String
+  evidence    String
+
+  analysisId Int
+  analysis   IntelligenceAnalysis @relation(fields: [analysisId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model IntelligenceRecommendation {
+  id Int @id @default(autoincrement())
+
+  title          String
+  priority       String
+  owner          String
+  deadline       String
+  expectedImpact String
+  description    String
+  evidence       String
+
+  analysisId Int
+  analysis   IntelligenceAnalysis @relation(fields: [analysisId], references: [id])
+
+  createdAt DateTime @default(now())
+}
